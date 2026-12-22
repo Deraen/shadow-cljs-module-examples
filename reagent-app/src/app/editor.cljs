@@ -21,7 +21,7 @@
           [:div {:ref #(reset! wrapper %)}]
           [:p#char-count "Characters: " (dec (max 1 (count @text)))]])})))
 
-(defn view []
+(defn ^:lazy-loadable view []
   [:div
    [:h1 "Editor"]
    [editor]])

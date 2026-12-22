@@ -74,7 +74,7 @@ await globalThis.shadow$bridge.loadModules(["editor"]);
 
 `import("./editor.js")` resolves only after that await, so the module's code
 runs only when its packages are registered. It doesn't matter how the module
-gets loaded: `shadow.esm/dynamic-import`, a static `import`, or a dependency of
+gets loaded: `shadow.esm/load-by-name` or `dynamic-import`, a static `import`, or a dependency of
 another module.
 
 ### Loading with `:target :browser`

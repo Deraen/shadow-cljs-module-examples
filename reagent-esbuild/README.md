@@ -29,8 +29,8 @@ npm run watch     # dev build, http://localhost:8765
   - `build/watch` starts the shadow-cljs watch and `esbuild --watch`.
   - Both copy `maplibre-gl-worker.mjs` to `public/ext/`, which maplibre-gl loads
     from next to its own file.
-- [`src/app/main.cljs`](src/app/main.cljs): routing, and loading a module with
-  `shadow.esm/dynamic-import` on its first visit.
+- The app code is in [`../reagent-app`](../reagent-app/), shared by all
+  reagent examples through `deps.edn`.
 - [`public/index.html`](public/index.html): imports `/ext/index.js` (the
   bundled base index) before `/js/main.js`.
 

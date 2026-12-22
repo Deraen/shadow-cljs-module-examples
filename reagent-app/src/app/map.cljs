@@ -18,7 +18,7 @@
                                              #js [25.00 60.20] #js [24.90 60.20]
                                              #js [24.90 60.15]]]}})
 
-(defn view []
+(defn ^:lazy-loadable view []
   [:div
    [:h1 "Map"]
    [:> Map {:mapLib maplibregl

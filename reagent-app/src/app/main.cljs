@@ -5,15 +5,21 @@
 
 (defonce route (r/atom nil))
 
-;; module id -> :loading, :error or the module's exported view fn
+;; the view of each route, marked ^:lazy-loadable. shadow-cljs knows which
+;; module each one is in, esm/load-by-name loads that module
+(def views
+  {:editor 'app.editor/view
+   :map 'app.map/view})
+
+;; route -> :loading, :error or a fn returning the view
 (defonce modules (r/atom {}))
 
 (defn load-module! [mod]
   (when-not (contains? @modules mod)
     (swap! modules assoc mod :loading)
-    (-> (esm/dynamic-import (str "./" (name mod) ".js"))
-        (.then (fn [^js m]
-                 (swap! modules assoc mod (.-view m))))
+    (-> (esm/load-by-name (get views mod))
+        (.then (fn [get-view]
+                 (swap! modules assoc mod get-view)))
         (.catch (fn [e]
                   (js/console.error "failed to load module" (name mod) e)
                   (swap! modules assoc mod :error))))))
@@ -38,7 +44,8 @@
 (defn lazy-page [mod]
   (let [v (get @modules mod)]
     (cond
-      (fn? v) [v]
+      ;; the accessor returns the current view, also after hot reload
+      (fn? v) [(v)]
       (= :error v) [:p "Failed to load " (name mod)]
       :else [:p "Loading " (name mod) "..."])))
 

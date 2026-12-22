@@ -1,11 +1,14 @@
 # Bundler chunks
 
 With per-module index files, the bundler's output has more files than the
-index files: esbuild and webpack both add chunks of their own. This explains
-where they come from in [`reagent-esbuild`](../reagent-esbuild/) and
-[`reagent-webpack`](../reagent-webpack/).
+index files: esbuild and webpack both add chunks of their own, Rolldown only a
+small one. This explains where they come from in
+[`reagent-esbuild`](../reagent-esbuild/),
+[`reagent-webpack`](../reagent-webpack/),
+[`reagent-rolldown`](../reagent-rolldown/) and
+[`reagent-vite`](../reagent-vite/).
 
-Both bundlers see the same input: `index.js` is the entry point, and its
+All bundlers see the same input: `index.js` is the entry point, and its
 `import("./index.editor.js")` and `import("./index.map.js")` are split points.
 Each split point becomes a file that loads on demand.
 
@@ -77,6 +80,29 @@ The chunk names are webpack's numeric ids. Naming them would need
 `/* webpackChunkName */` comments in the `import()` calls, which shadow-cljs
 generates.
 
+## Rolldown and Vite
+
+Rolldown with `format: "esm"`, minified (Vite 8 `vite build` gives the same
+files, since it uses Rolldown):
+
+| File | Contains | Why it's a separate file |
+|---|---|---|
+| `index.js` (221 KB) | react, react-dom, scheduler, the loader | the entry point |
+| `index.editor-*.js` (199 KB) | quill and its dependencies | the split point |
+| `index.map-*.js` (1 MB) | maplibre-gl, react-map-gl | the split point |
+| `maplibre-gl-*.js` (2 KB) | maplibre-gl's exports only | the target of react-map-gl's `import('maplibre-gl')`, which re-exports from `index.map-*.js` |
+
+Like Rollup, Rolldown lets a chunk import from the entry point: the split
+point files `import ... from "./index.js"` to get React. So React stays in
+`index.js` without a runtime like webpack's, and nothing else needs a shared
+chunk. maplibre-gl only ends up in `index.map-*.js`, because both routes to it
+start from there.
+
+To split the libraries from the index code, as webpack does,
+`output.codeSplitting` (Rolldown) or `build.rolldownOptions.output.codeSplitting`
+(Vite) can put `node_modules` code into groups of its own. This hasn't been
+tried in the examples.
+
 ## Caching
 
 The library chunks have content hashes in their names, and their content only
@@ -98,6 +124,7 @@ Some changes do invalidate them:
   them. shadow-cljs's `:module-hash-names` adds hashes to its output, but then
   the HTML and the module loading paths need to use the hashed names.
 
-The webpack vendor chunks help here: with them, a change to the small index
+The webpack vendor chunks help here, and Rolldown's single file per split point
+doesn't: with them, a change to the small index
 chunk doesn't invalidate the large library chunk. If each split point were one
 file, any index change would download the library code again.

@@ -1,5 +1,5 @@
 {
-  "name": "ext-test2",
+  "name": "reagent-esbuild",
   "private": true,
   "scripts": {
     "release": "shadow-cljs clj-run build/release",

@@ -1,5 +1,5 @@
 {
-  "name": "ext-test3",
+  "name": "reagent-webpack",
   "private": true,
   "scripts": {
     "release": "shadow-cljs clj-run build/release",

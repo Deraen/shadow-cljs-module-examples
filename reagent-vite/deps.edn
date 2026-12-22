@@ -1,0 +1,4 @@
+{:paths ["src"] ; build.clj
+ :deps {thheller/shadow-cljs {:local/root "../../shadow-cljs"}
+        ;; the app code, shared by the reagent examples
+        examples/reagent-app {:local/root "../reagent-app"}}}

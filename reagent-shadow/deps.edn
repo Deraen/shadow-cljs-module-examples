@@ -1,3 +1,3 @@
-{:paths ["src"]
- :deps {thheller/shadow-cljs {:local/root "../../shadow-cljs"}
-        reagent/reagent {:mvn/version "2.0.1"}}}
+{:deps {thheller/shadow-cljs {:local/root "../../shadow-cljs"}
+        ;; the app code, shared by the reagent examples
+        examples/reagent-app {:local/root "../reagent-app"}}}

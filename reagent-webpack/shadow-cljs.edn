@@ -9,7 +9,7 @@
                 :external-index-format :esm
                 :external-index-modules true}
    :modules {:main {:init-fn app.main/init}
-             :editor {:exports {view app.editor/view}
+             :editor {:entries [app.editor]
                       :depends-on #{:main}}
-             :map {:exports {view app.map/view}
+             :map {:entries [app.map]
                    :depends-on #{:main}}}}}}

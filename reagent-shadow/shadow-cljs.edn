@@ -12,7 +12,7 @@
                 ;; map in public/index.html points it to the copied file.
                 :keep-as-import #{"maplibre-gl"}}
    :modules {:main {:init-fn app.main/init}
-             :editor {:exports {view app.editor/view}
+             :editor {:entries [app.editor]
                       :depends-on #{:main}}
-             :map {:exports {view app.map/view}
+             :map {:entries [app.map]
                    :depends-on #{:main}}}}}}
