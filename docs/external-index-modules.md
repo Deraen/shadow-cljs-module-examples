@@ -79,8 +79,8 @@ await globalThis.shadow$bridge.loadModules(["editor"]);
 runs only when its packages are registered. It doesn't matter how the module
 gets loaded: `shadow.esm/load-by-name` or `dynamic-import`, a static `import`, or a dependency of
 another module.
-A module that is imported statically, for example from the HTML page or by
-`:depends-on` of a module that is loaded up front, still works: whatever
+A module that is imported statically, for example from the HTML page, or that
+a module loaded up front depends on, still works: whatever
 imports it waits for the await, so its index loads up front too, one request
 after the base index.
 
