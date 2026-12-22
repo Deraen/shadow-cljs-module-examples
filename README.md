@@ -10,8 +10,8 @@ branch of Deraen/shadow-cljs, for
 Without the option, a build with `:js-provider :external` writes one external
 index file with every npm package the build uses. That means each package loads
 up front, even when only a lazily loaded module uses it. With the option, each
-module that is loaded lazily gets its own index file, and that file is loaded
-together with the module.
+module other than the base module gets its own index file with the packages
+that module uses, and that file is loaded together with the module.
 
 ## Examples
 
@@ -145,7 +145,10 @@ Why the bundlers make extra `chunk-*` files, and what that means for caching:
 - **Shared ports.** All examples serve on the same ports, and several have a
   `/js/main.js`. After switching examples, the browser can run cached files
   from the previous one. A hard reload fixes it.
-- **One index per lazily loaded module.** Only modules loaded through
-  `shadow.esm/load-by-name` or `dynamic-import` (`:target :esm`) or `shadow.loader`
-  (`:target :browser` with `:module-loader true`) get their own index.
-  [`basic`](basic/) shows the other cases.
+- **Which modules get their own index.** In a release build with more than one
+  module, every non-base module that uses npm packages. With `:target :esm`
+  that's all of them, however they're loaded: each module waits for its own
+  index. With `:target :browser`, only when `:module-loader true`, and not
+  `:web-worker` modules, because only `shadow.loader` waits for the index.
+  Details in [docs/external-index-modules.md](docs/external-index-modules.md),
+  and [`basic`](basic/) shows the other cases.

@@ -20,8 +20,11 @@ file, so every npm package loads up front.
 
 ## With the option
 
-In a release build, every module that is loaded lazily gets its own index file
-next to the base index, named after the module:
+In a release build with more than one module, every module except the base
+module gets its own index file with the npm packages it uses, next to the base
+index and named after the module. How the module is loaded doesn't matter. A
+module that uses no npm packages gets no index file. Exceptions are listed
+under [When modules don't get their own index](#when-modules-dont-get-their-own-index).
 
 ```
 target/external/index.js         ; packages of :main, plus the loader below
@@ -76,6 +79,10 @@ await globalThis.shadow$bridge.loadModules(["editor"]);
 runs only when its packages are registered. It doesn't matter how the module
 gets loaded: `shadow.esm/load-by-name` or `dynamic-import`, a static `import`, or a dependency of
 another module.
+A module that is imported statically, for example from the HTML page or by
+`:depends-on` of a module that is loaded up front, still works: whatever
+imports it waits for the await, so its index loads up front too, one request
+after the base index.
 
 ### Loading with `:target :browser`
 
@@ -93,12 +100,15 @@ These keep their packages in the base index:
   writes one index, like before.
 - **`:target :browser` without `:module-loader true`.** Modules loaded by
   script tags don't go through `shadow.loader`, so nothing would load their
-  index.
+  index. With `:module-loader true`, all non-base modules are split, so a module
+  must then be loaded through `shadow.loader` and not by a script tag of your
+  own.
 - **`:web-worker` modules.** A worker has its own global scope and doesn't load
   through `shadow.loader`.
 - **Other targets.** Only `:esm` and `:browser` are split.
 
-With a single module, nothing changes either. [`basic`](../basic/) has a build
+With a single module, nothing changes either. Packages of the base module are
+always in the base index. [`basic`](../basic/) has a build
 for each of these cases.
 
 ## Index formats
