@@ -2,8 +2,9 @@
 
 Examples for splitting npm code across shadow-cljs `:modules` with
 `:js-provider :external`. This uses the `:external-index-modules` option, which
-is not in a shadow-cljs release yet. It is on the `external-modules` branch of
-https://github.com/Deraen/shadow-cljs, for
+is not in a shadow-cljs release yet. It is on the
+[`external-modules`](https://github.com/Deraen/shadow-cljs/tree/external-modules)
+branch of Deraen/shadow-cljs, for
 [shadow-cljs#1162](https://github.com/thheller/shadow-cljs/issues/1162).
 
 Without the option, a build with `:js-provider :external` writes one external
