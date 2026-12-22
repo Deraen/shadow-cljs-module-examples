@@ -1,0 +1,20 @@
+{
+  "name": "basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "release": "rm -rf target && shadow-cljs release esm browser noloader worker && npm run bundle",
+    "bundle": "rm -rf out/esm-ext public/ext && esbuild --bundle --splitting --format=esm --log-level=warning target/esm/external.js --platform=node --outdir=out/esm-ext && esbuild --bundle --splitting --format=esm --log-level=warning target/browser/external.js --platform=browser --define:global=globalThis --outdir=public/ext",
+    "node": "node run-esm.mjs",
+    "serve": "python3 -m http.server -d public 8766"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.23",
+    "esbuild": "^0.28.2",
+    "lodash-es": "^4.18.1",
+    "nanoid": "^6.0.2"
+  },
+  "devDependencies": {
+    "shadow-cljs": "3.7.1"
+  }
+}

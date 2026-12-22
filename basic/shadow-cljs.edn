@@ -1,0 +1,52 @@
+{:deps true
+ :dev-http {8765 "public"}
+ :builds
+ {;; :target :esm, run in node: main -> a -> b, b loaded with dynamic import
+  :esm
+  {:target :esm
+   :output-dir "out/esm"
+   :js-options {:js-provider :external
+                :external-index "target/esm/external.js"
+                :external-index-format :esm
+                :external-index-modules true}
+   :modules {:main {:entries [demo.main] :init-fn demo.main/init}
+             :a {:entries [demo.a] :depends-on #{:main}}
+             :b {:entries [demo.b] :depends-on #{:a} :exports {run demo.b/run}}}}
+
+  ;; :target :browser with shadow.loader: main -> a -> b, b loaded with loader/load
+  :browser
+  {:target :browser
+   :output-dir "public/js"
+   :asset-path "/js"
+   :module-loader true
+   :js-options {:js-provider :external
+                :external-index "target/browser/external.js"
+                :external-index-format :esm
+                :external-index-modules true}
+   :modules {:main {:entries [demo.bmain] :init-fn demo.bmain/init}
+             :a {:entries [demo.a] :depends-on #{:main}}
+             :b {:entries [demo.b] :depends-on #{:a}}}}
+
+  ;; no :module-loader, modules are loaded by script tags: everything stays in
+  ;; the base index
+  :noloader
+  {:target :browser
+   :output-dir "out/noloader/js"
+   :js-options {:js-provider :external
+                :external-index "target/noloader/external.js"
+                :external-index-modules true}
+   :modules {:main {:entries [demo.a]}
+             :b {:entries [demo.b] :depends-on #{:main}}}}
+
+  ;; :web-worker modules don't go through shadow.loader: the worker's packages
+  ;; stay in the base index, :a still gets its own
+  :worker
+  {:target :browser
+   :output-dir "out/worker/js"
+   :module-loader true
+   :js-options {:js-provider :external
+                :external-index "target/worker/external.js"
+                :external-index-modules true}
+   :modules {:main {:entries [demo.bmain]}
+             :a {:entries [demo.a] :depends-on #{:main}}
+             :w {:entries [demo.w] :depends-on #{:main} :web-worker true}}}}}

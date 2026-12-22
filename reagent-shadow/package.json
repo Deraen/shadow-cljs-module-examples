@@ -1,0 +1,21 @@
+{
+  "name": "reagent-shadow",
+  "private": true,
+  "scripts": {
+    "vendor": "mkdir -p public/vendor && cp node_modules/maplibre-gl/dist/maplibre-gl.mjs node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/vendor/",
+    "release": "npm run vendor && shadow-cljs release app",
+    "serve": "python3 -m http.server -d public 8766",
+    "watch": "npm run vendor && shadow-cljs watch app",
+    "report": "shadow-cljs run shadow.cljs.build-report app report.html"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.23.1",
+    "quill": "^2.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-map-gl": "^8.1.3"
+  },
+  "devDependencies": {
+    "shadow-cljs": "3.7.1"
+  }
+}

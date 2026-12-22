@@ -1,0 +1,3 @@
+{:paths ["src"]
+ :deps {thheller/shadow-cljs {:local/root "../../shadow-cljs"}
+        reagent/reagent {:mvn/version "2.0.1"}}}

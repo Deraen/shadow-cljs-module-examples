@@ -1,0 +1,15 @@
+{:deps true
+ :dev-http {8765 "public"}
+ :builds
+ {:app
+  {:target :esm
+   :output-dir "public/js"
+   :js-options {:js-provider :external
+                :external-index "target/external/index.js"
+                :external-index-format :esm
+                :external-index-modules true}
+   :modules {:main {:init-fn app.main/init}
+             :editor {:exports {view app.editor/view}
+                      :depends-on #{:main}}
+             :map {:exports {view app.map/view}
+                   :depends-on #{:main}}}}}}

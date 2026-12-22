@@ -1,0 +1,11 @@
+node_modules/
+.shadow-cljs/
+.cpcache/
+.clj-kondo/
+.lsp/
+target/
+out/
+report.html
+**/public/js/
+**/public/ext/
+**/public/vendor/

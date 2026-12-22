@@ -1,0 +1,18 @@
+{:deps true
+ :dev-http {8765 "public"}
+ :builds
+ {:app
+  {:target :esm
+   :output-dir "public/js"
+   ;; default :js-provider :shadow, npm code goes through Closure :simple.
+   ;; Quill 2 needs this (added in 3.7.0), see shadow-cljs#1290
+   :js-options {:assume-static-inheritance-is-not-used false
+                ;; maplibre-gl 6 is ES module only and uses import.meta, which
+                ;; Closure can't compile. Keep it as a real import, the import
+                ;; map in public/index.html points it to the copied file.
+                :keep-as-import #{"maplibre-gl"}}
+   :modules {:main {:init-fn app.main/init}
+             :editor {:exports {view app.editor/view}
+                      :depends-on #{:main}}
+             :map {:exports {view app.map/view}
+                   :depends-on #{:main}}}}}}

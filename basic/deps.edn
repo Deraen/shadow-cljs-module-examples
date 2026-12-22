@@ -1,0 +1,2 @@
+{:paths ["src"]
+ :deps {thheller/shadow-cljs {:local/root "../../shadow-cljs"}}}
